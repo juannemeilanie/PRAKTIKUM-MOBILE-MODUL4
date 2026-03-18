@@ -29,29 +29,15 @@ class _MahasiswaCardState extends State<MahasiswaCard>
       duration: const Duration(milliseconds: 150),
       vsync: this,
     );
-    _scaleAnimation = Tween<double>(
-      begin: 1.0,
-      end: 0.97,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.97).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
   }
 
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
-  }
-
-  Color _getStatusColor(String status) {
-    switch (status.toLowerCase()) {
-      case 'aktif':
-        return Colors.green;
-      case 'lulus':
-        return Colors.blue;
-      case 'cuti':
-        return Colors.orange;
-      default:
-        return Colors.grey;
-    }
   }
 
   @override
@@ -96,7 +82,7 @@ class _MahasiswaCardState extends State<MahasiswaCard>
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                // Avatar with Gradient
+                // Avatar
                 Container(
                   width: 60,
                   height: 60,
@@ -117,7 +103,7 @@ class _MahasiswaCardState extends State<MahasiswaCard>
                   ),
                   child: Center(
                     child: Text(
-                      widget.mahasiswa.nama.substring(0, 1).toUpperCase(),
+                      widget.mahasiswa.name.substring(0, 1).toUpperCase(),
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 24,
@@ -134,7 +120,7 @@ class _MahasiswaCardState extends State<MahasiswaCard>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        widget.mahasiswa.nama,
+                        widget.mahasiswa.name,
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -145,8 +131,8 @@ class _MahasiswaCardState extends State<MahasiswaCard>
                       ),
                       const SizedBox(height: 4),
                       _buildInfoRow(
-                        Icons.badge_outlined,
-                        'NIM: ${widget.mahasiswa.nim}',
+                        Icons.tag,
+                        'ID: ${widget.mahasiswa.id} | Post: ${widget.mahasiswa.postId}',
                       ),
                       const SizedBox(height: 2),
                       _buildInfoRow(
@@ -155,39 +141,8 @@ class _MahasiswaCardState extends State<MahasiswaCard>
                       ),
                       const SizedBox(height: 2),
                       _buildInfoRow(
-                        Icons.school_outlined,
-                        widget.mahasiswa.jurusan,
-                      ),
-                      const SizedBox(height: 6),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _buildInfoRow(
-                              Icons.calendar_today_outlined,
-                              'Angkatan ${widget.mahasiswa.angkatan}',
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: _getStatusColor(widget.mahasiswa.status)
-                                  .withOpacity(0.15),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              widget.mahasiswa.status.toUpperCase(),
-                              style: TextStyle(
-                                fontSize: 10,
-                                fontWeight: FontWeight.bold,
-                                color: _getStatusColor(widget.mahasiswa.status),
-                              ),
-                            ),
-                          ),
-                        ],
+                        Icons.comment_outlined,
+                        widget.mahasiswa.body,
                       ),
                     ],
                   ),
@@ -254,20 +209,22 @@ class MahasiswaListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Jika kosong
     if (mahasiswaList.isEmpty) {
       return const Center(child: Text('Tidak ada data mahasiswa'));
     }
 
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: mahasiswaList.length,
-      itemBuilder: (context, index) {
-        return MahasiswaCard(
-          mahasiswa: mahasiswaList[index],
-          gradientColors: _cardGradients[index % _cardGradients.length],
-        );
-      },
+    return RefreshIndicator(
+      onRefresh: () async => onRefresh?.call(),
+      child: ListView.builder(
+        padding: const EdgeInsets.all(16),
+        itemCount: mahasiswaList.length,
+        itemBuilder: (context, index) {
+          return MahasiswaCard(
+            mahasiswa: mahasiswaList[index],
+            gradientColors: _cardGradients[index % _cardGradients.length],
+          );
+        },
+      ),
     );
   }
 }

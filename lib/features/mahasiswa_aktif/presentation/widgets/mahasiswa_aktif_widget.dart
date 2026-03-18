@@ -104,7 +104,7 @@ class _MahasiswaAktifCardState extends State<MahasiswaAktifCard>
                   ),
                   child: Center(
                     child: Text(
-                      widget.mahasiswa.nama.substring(0, 1).toUpperCase(),
+                      widget.mahasiswa.title.substring(0, 1).toUpperCase(),
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 24,
@@ -121,7 +121,7 @@ class _MahasiswaAktifCardState extends State<MahasiswaAktifCard>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        widget.mahasiswa.nama,
+                        widget.mahasiswa.title,
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -133,12 +133,12 @@ class _MahasiswaAktifCardState extends State<MahasiswaAktifCard>
                       const SizedBox(height: 4),
                       _buildInfoRow(
                         Icons.badge_outlined,
-                        'NIM: ${widget.mahasiswa.nim}',
+                        'ID: ${widget.mahasiswa.id} | User: ${widget.mahasiswa.userId}',
                       ),
                       const SizedBox(height: 2),
                       _buildInfoRow(
-                        Icons.class_outlined,
-                        'Kelas: ${widget.mahasiswa.kelas} | Semester ${widget.mahasiswa.semester}',
+                        Icons.comment_outlined,
+                        widget.mahasiswa.body,
                       ),
                       const SizedBox(height: 6),
                     ],
